@@ -4,6 +4,7 @@
 - [What it is, and why](Home)
 - [Compared to NetHome Plus](Compared-to-NetHome-Plus)
 - [First run and pairing](First-run-and-pairing)
+- [Version history](Version-history)
 
 **Install it**
 - [From packages (apt/dnf/…)](Installing-from-packages)
