@@ -30,7 +30,17 @@ The whole project is seven weeks old at the time of writing — it started on
 
 ## Unreleased, on `main`
 
-Since 3.1.0, three pieces of work have landed without a version of their own yet:
+Since 3.1.0, five pieces of work have landed without a version of their own yet:
+
+- **One-shot timers.** "Turn this off in 45 minutes", server-side, so it happens
+  with the phone away or flat. Its own subsystem rather than a program kind,
+  because a timer exists to happen once and then stop existing —
+  [Timers](Timers). The Android app drives it from an hourglass beside the power
+  switch.
+- **The web panel signs its requests** with Ed25519 (auth v2), the last client
+  that did not. The private key is non-extractable and lives in IndexedDB, so the
+  page cannot read it back. A server set to `AC_MIN_AUTH_VERSION=2` can now
+  refuse unsigned clients without refusing its own panel.
 
 - **OPNsense is a tier-1 port.** The `os-breeze-core` plugin — a page under
   Services, service control through configd, an rc script — with the whole Python

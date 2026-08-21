@@ -50,8 +50,16 @@ and the browser receives its own credential. From then on every request carries
 both. If the server ever answers 401, the panel clears the stored key and asks
 again rather than silently failing.
 
-By default that per-device credential is an **Ed25519 key pair generated in the
-browser** — the secret never leaves it and never goes on the wire. Details:
+That per-device credential is an **Ed25519 key pair generated in the browser**,
+whose private half is created *non-extractable*: WebCrypto signs with it and will
+not hand the bytes back to the page that made it. It lives in IndexedDB, and
+nothing secret crosses the wire in either direction — enrolment registers only the
+public key.
+
+That is true from the release after 3.1.0. **In 3.1.0 and earlier the panel used
+the legacy bearer token**, which is why a server set to
+`AC_MIN_AUTH_VERSION=2` used to lock its own panel out. Browsers without Ed25519
+still fall back to the bearer token. Details:
 [Authentication and pairing](Authentication-and-pairing).
 
 ## Browser support

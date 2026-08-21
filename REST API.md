@@ -181,3 +181,18 @@ A **program** targets units (`unit_ids`, empty = all) and is one `kind`:
 - **curve** — `{operational_mode, fan_speed, points:[{time,temperature}]}`;
   the scheduler sets the interpolated setpoint (cyclic over the day, snapped
   to 0.5°). Times are **server-local**.
+
+### Timers — `/api/timers`
+
+One-shot "do this in N minutes". Full auth, like control. See
+[Timers](Timers) for the reasoning.
+
+| Method | Path | Notes |
+|---|---|---|
+| `GET` | `/api/timers` | pending timers, each with `seconds_remaining` computed server-side |
+| `POST` | `/api/timers` | `{unit_ids, minutes, settings?, label?}` → 201. `minutes` is 1–1440; `settings` defaults to power off. Creating one for a unit **replaces** that unit's existing timer. 404 for an unknown unit id |
+| `DELETE` | `/api/timers/{id}` | 204, or 404 if it has already fired |
+| `GET` | `/api/timers/status` | runner health: pending count, next fire time, tick, counters |
+
+`minutes`, not a wall-clock time: the server computes the moment from its own
+clock, so no client needs to know the server's timezone.

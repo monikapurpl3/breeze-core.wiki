@@ -36,6 +36,8 @@ headers on, LAN-only approval).
 | `AC_DEVICES` | `<config dir>/devices.json` | per-device token store (app-written) |
 | `AC_PROGRAMS` | `<config dir>/programs.json` | favourites/schedules/curves (app-written) |
 | `AC_SCHED_TICK` | `30` | scheduler evaluation interval (seconds) |
+| `AC_TIMERS` | `<config dir>/timers.json` | one-shot timers ([Timers](Timers)), app-written |
+| `AC_TIMER_TICK` | `15` | how often one-shot timers are checked (seconds) |
 | `AC_DOCS` | off | set `1` to expose `/docs` (dev only) |
 | `AC_SECURITY_HEADERS` | on | emit CSP/HSTS/etc. (turn off if your proxy sets them) |
 | `AC_TRUSTED_HOSTS` | any | CSV Host allow-list (`TrustedHostMiddleware`) |

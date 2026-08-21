@@ -114,3 +114,20 @@ the LAN to approve it again.
 **Retryable reasons must not cost you your credential.** Both retryable and
 definitive failures are logged server-side with the reason, the client IP, and
 a key hint (never the secret) — `journalctl -u breeze-core -t meow-ac.auth`.
+
+## Which clients sign
+
+| Client | Credential |
+|---|---|
+| **Breeze for Android** | Ed25519 since app 2.0 / server 3.0.0. Seed in the Android Keystore. |
+| **The web panel** | Ed25519 from the release after 3.1.0. Non-extractable CryptoKey in IndexedDB — the page cannot read its own private key. Falls back to a bearer token on a browser without Ed25519. |
+| **`breeze-core diag`** | Bearer token, self-enrolled and cached. |
+| **Anything you write** | Either. `AC_MIN_AUTH_VERSION=2` refuses v1. |
+
+Before the panel could sign, setting `AC_MIN_AUTH_VERSION=2` locked the panel out
+along with everything else unsigned — so in practice the clamp was unusable for
+anyone who used the browser. It is usable now.
+
+Whether a browser can do this at all is worth checking before relying on it: the
+package host serves a
+[one-page capability probe](https://bolero.salataputarica.hr.eu.org/webcrypto-check.html).

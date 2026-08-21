@@ -16,6 +16,7 @@
 **Use it**
 - [The web panel](The-web-panel)
 - [Programs, schedules, curves](Programs-schedules-and-curves)
+- [Timers](Timers)
 - [Command-line tools](Command-line-tools)
 - [The Android app ↗](https://github.com/monikapurpl3/breeze)
 
