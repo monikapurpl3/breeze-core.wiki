@@ -5,7 +5,8 @@ evening and have the **server** switch it off again — so it happens whether or
 not the phone is still in the house, charged, or in the country.
 
 In the Android app it is the hourglass beside the power switch. Over HTTP it is
-`/api/timers`.
+`/api/timers`. **New in 3.2.0** — a client can check for it without guessing at
+versions, since `GET /api/version` lists a `sleep_timer` feature flag.
 
 ## Why it is not a program
 

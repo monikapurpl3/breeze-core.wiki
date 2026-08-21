@@ -56,7 +56,7 @@ not hand the bytes back to the page that made it. It lives in IndexedDB, and
 nothing secret crosses the wire in either direction — enrolment registers only the
 public key.
 
-That is true from the release after 3.1.0. **In 3.1.0 and earlier the panel used
+That is true from 3.2.0. **In 3.1.0 and earlier the panel used
 the legacy bearer token**, which is why a server set to
 `AC_MIN_AUTH_VERSION=2` used to lock its own panel out. Browsers without Ed25519
 still fall back to the bearer token. Details:

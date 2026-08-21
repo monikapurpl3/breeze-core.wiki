@@ -9,6 +9,7 @@ The whole project is seven weeks old at the time of writing — it started on
 
 | | | |
 |---|---|---|
+| **3.2.0** | 21 Aug 2026 | one-shot timers, the panel signs its requests, OPNsense, containers rebuilt |
 | **3.1.0** | 18 Aug 2026 | live web panel (SSE), programs and Nerd in the browser |
 | **3.0.5** | 16 Aug 2026 | `GET /api/system` — the whole deployment, introspected |
 | **3.0.2** | 13 Aug 2026 | the lockout postmortem: auth logging, 401 reason codes, fail2ban fixes |
@@ -28,9 +29,9 @@ The whole project is seven weeks old at the time of writing — it started on
 
 ---
 
-## Unreleased, on `main`
+## 3.2.0 — 21 August 2026
 
-Since 3.1.0, five pieces of work have landed without a version of their own yet:
+Five pieces of work:
 
 - **One-shot timers.** "Turn this off in 45 minutes", server-side, so it happens
   with the phone away or flat. Its own subsystem rather than a program kind,

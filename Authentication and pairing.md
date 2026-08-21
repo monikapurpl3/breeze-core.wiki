@@ -120,7 +120,7 @@ a key hint (never the secret) — `journalctl -u breeze-core -t meow-ac.auth`.
 | Client | Credential |
 |---|---|
 | **Breeze for Android** | Ed25519 since app 2.0 / server 3.0.0. Seed in the Android Keystore. |
-| **The web panel** | Ed25519 from the release after 3.1.0. Non-extractable CryptoKey in IndexedDB — the page cannot read its own private key. Falls back to a bearer token on a browser without Ed25519. |
+| **The web panel** | Ed25519 from 3.2.0. Non-extractable CryptoKey in IndexedDB — the page cannot read its own private key. Falls back to a bearer token on a browser without Ed25519. |
 | **`breeze-core diag`** | Bearer token, self-enrolled and cached. |
 | **Anything you write** | Either. `AC_MIN_AUTH_VERSION=2` refuses v1. |
 
