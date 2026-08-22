@@ -147,6 +147,34 @@ the server's own private `/24`. If it comes up empty:
 - **Non-private target refused.** The scanner only scans RFC-1918 ranges and
   caps the host count — it will 400 on a public or oversized `subnet`.
 
+### `dnf upgrade` doesn't see a new release until `dnf clean all`
+
+Your `/etc/yum.repos.d/breeze-core.repo` is missing `metadata_expire`. dnf then
+applies its own default of **48 hours**, so once it has refreshed it will not look
+at this repository again for two days — a release published inside that window is
+invisible, and `dnf clean all` "fixes" it only because it throws the cache away.
+Confirm with:
+
+```bash
+dnf repo info breeze-core | grep -i 'metadata expire'
+```
+
+`172800 seconds` is the default; add one line and it becomes 3600:
+
+```bash
+echo 'metadata_expire=1h' | sudo tee -a /etc/yum.repos.d/breeze-core.repo
+```
+
+The snippet on the landing page sets this, and
+[/rpm/breeze-core.repo](https://bolero.salataputarica.hr.eu.org/rpm/breeze-core.repo)
+is served ready-made — but a repo file written before this was fixed keeps the old
+behaviour, since nothing rewrites it for you. An hourly check costs one
+conditional request for a 3 KB file that answers `304 Not Modified` almost every
+time.
+
+**Only dnf is affected.** apt, apk, pacman, opkg and pkg all refetch their index
+whenever you run `update`, and the zypper instructions pass `--refresh`.
+
 ### fail2ban locked me out
 
 Add your LAN to `ignoreip`; don't let a client spray 401s (an expired token

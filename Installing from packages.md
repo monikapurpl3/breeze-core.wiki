@@ -23,6 +23,9 @@ page](https://bolero.salataputarica.hr.eu.org); the same commands are
 summarized in the README's Get started. The same host also carries the
 [Windows installer](https://bolero.salataputarica.hr.eu.org/windows/) with
 its winget manifests, and the [Android app](https://bolero.salataputarica.hr.eu.org/android/).
+On dnf, make sure the repo file carries `metadata_expire=1h` — without it dnf
+waits 48 hours before looking for a new release, which is
+[the one gotcha worth knowing](Troubleshooting#dnf-upgrade-doesnt-see-a-new-release-until-dnf-clean-all).
 Integrity model: the repo is built
 and signed offline (apt `InRelease`, signed rpms + `repo_gpgcheck`, pacman
 `SigLevel = Required`, RSA-signed `APKINDEX`) — the web host serves static
