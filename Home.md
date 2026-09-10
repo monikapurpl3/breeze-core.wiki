@@ -1,5 +1,19 @@
 # Breeze Core
 
+> ### This documents 3.2.0, the final release of the Python line.
+>
+> Breeze Core is now
+> **[breeze-core-native](https://github.com/monikapurpl3/breeze-core-native)**,
+> and its **[wiki](https://github.com/monikapurpl3/breeze-core-native/wiki)** is
+> the one being maintained. **4.x is a drop-in replacement** — same API, same
+> store files, same variables, same package name — so most of what is written
+> here is still true, but the native wiki is where corrections land.
+>
+> Moving across:
+> **[Upgrading to 4.x](https://github.com/monikapurpl3/breeze-core-native/wiki/Upgrading-to-4)**.
+> Everything published for 3.2.0 stays installable.
+
+
 Self-hosted control for **Midea air conditioners**: a LAN-first REST API, a web
 control panel, a diagnostic CLI, and an optional native Android app. After a
 one-time local pairing there is **no cloud dependency** — commands go from your
